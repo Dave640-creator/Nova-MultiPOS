@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova MultiPOS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">N</div>
+        <div>
+          <h2>Nova MultiPOS</h2>
+          <p>Smart cashier system</p>
+        </div>
+      </div>
+
+      <div class="cashier-card">
+        <span>Cashier</span>
+        <strong id="cashierName">Dave</strong>
+        <small id="dateTime">Loading...</small>
+      </div>
+
+      <nav class="category-list">
+        <button class="active" data-category="all">All Products</button>
+        <button data-category="food">Food</button>
+        <button data-category="drinks">Drinks</button>
+        <button data-category="school">School Supplies</button>
+        <button data-category="services">Services</button>
+        <button data-category="digital">Digital Products</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Point of Sale</h1>
+          <p>Fast sales, clear receipts, and daily tracking.</p>
+        </div>
+        <div class="top-actions">
+          <input type="text" id="cashierInput" placeholder="Cashier name" />
+          <input type="text" id="searchInput" placeholder="Search product..." />
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Today Sales</span>
+          <strong>₱<span id="todaySales">0.00</span></strong>
+        </div>
+        <div class="stat-card">
+          <span>Transactions</span>
+          <strong id="transactionCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>Held Orders</span>
+          <strong id="heldCount">0</strong>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="products-panel">
+          <div class="panel-title">
+            <h2>Products</h2>
+            <span id="productCounter">0 items</span>
+          </div>
+          <div class="products" id="productList"></div>
+        </div>
+
+        <aside class="cart-panel">
+          <div class="panel-title">
+            <h2>Current Order</h2>
+            <button class="mini-btn" id="newOrderBtn">New</button>
+          </div>
+
+          <div class="customer-box">
+            <input type="text" id="customerName" placeholder="Customer name optional" />
+          </div>
+
+          <div id="cartItems" class="cart-items empty">No items added yet.</div>
+
+          <div class="totals-box">
+            <div><span>Subtotal</span><strong>₱<span id="subtotal">0.00</span></strong></div>
+            <div><span>Tax 5%</span><strong>₱<span id="tax">0.00</span></strong></div>
+            <div>
+              <span>Discount</span>
+              <select id="discountSelect">
+                <option value="0">No Discount</option>
+                <option value="5">Promo 5%</option>
+                <option value="10">Student 10%</option>
+                <option value="20">Senior/PWD 20%</option>
+              </select>
+            </div>
+            <div><span>Discount Amount</span><strong>- ₱<span id="discount">0.00</span></strong></div>
+            <div class="grand-total"><span>Total</span><strong>₱<span id="total">0.00</span></strong></div>
+          </div>
+
+          <div class="payment-box">
+            <select id="paymentMethod">
+              <option value="Cash">Cash</option>
+              <option value="GCash">GCash</option>
+              <option value="Card">Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+            <input type="number" id="amountReceived" placeholder="Amount received" min="0" />
+            <p>Change: ₱<span id="changeAmount">0.00</span></p>
+          </div>
+
+          <div class="cart-buttons">
+            <button class="secondary" id="holdOrderBtn">Hold Order</button>
+            <button class="danger" id="clearCartBtn">Clear</button>
+            <button class="primary" id="checkoutBtn">Checkout</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-grid">
+        <div class="history-panel">
+          <div class="panel-title">
+            <h2>Sales History</h2>
+            <button class="mini-btn" id="clearHistoryBtn">Clear History</button>
+          </div>
+          <div id="salesHistory" class="history-list empty">No sales yet.</div>
+        </div>
+
+        <div class="receipt-panel">
+          <div class="panel-title">
+            <h2>Receipt Preview</h2>
+            <button class="mini-btn" id="printBtn">Print</button>
+          </div>
+          <pre id="receiptOutput">No transaction yet.</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
